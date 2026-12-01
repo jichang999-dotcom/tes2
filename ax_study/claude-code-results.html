@@ -129,7 +129,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <body>
 <header class="top">
   <button class="menu-btn" id="menuBtn" aria-controls="toc" aria-expanded="false">목차</button>
-  <h1>Claude Code 3 결과물 — 대시보드 담당 에이전트 <span class="ver">v2.0 · 2026-11-30</span></h1>
+  <h1>Claude Code 3 결과물 — 대시보드 담당 에이전트 <span class="ver">v2.1 · 2026-12-01</span></h1>
   <a class="rel-btn" href="claude-code-skills-agents.html" title="앞 가이드">← 2 전처리</a>
   <a class="rel-btn" href="claude-code-build-app.html" title="다음 가이드">4 발행 · 공유 →</a>
   <a class="rel-btn" href="#p5">막혔을 때</a>
@@ -164,11 +164,11 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <main>
 <section class="part" id="p0">
   <h2><small>시작 전</small>스킬 다음은 담당자</h2>
-  <p class="lead">리뷰 그림의 <b>3 결과물</b> 단계입니다. 2 전처리에서 회사 기준으로 세는 법을 <b>스킬</b>(<code class="k">jig-metrics</code>)로 만들었습니다. 오늘은 그 스킬로 집계해서 <b>대시보드 HTML 까지 만들어 주는 담당자</b>, 곧 <b>에이전트</b>(<code class="k">jig-dashboard</code>)를 만듭니다. 먼저 내 대화창에서 대시보드를 한 번 만들어 보고, 같은 일을 담당에게 맡겨서 무엇이 달라지는지 직접 봅니다.</p>
+  <p class="lead">리뷰 그림의 <b>3 결과물</b> 단계입니다. 2 전처리에서 회사 기준으로 세는 법을 <b>스킬</b> 두 개(<code class="k">jig-metrics</code> · 학년별 <code class="k">jig-grade</code>)로 만들었습니다. 오늘은 그 스킬로 집계해서 <b>대시보드 HTML 까지 만들어 주는 담당자</b>, 곧 <b>에이전트</b>(<code class="k">jig-dashboard</code>)를 만듭니다. 먼저 내 대화창에서 대시보드를 한 번 만들어 보고, 같은 일을 담당에게 맡겨서 무엇이 달라지는지 직접 봅니다.</p>
   <ol class="flow">
-    <li><b>2 전처리 · 스킬</b> — <code class="k">jig-metrics</code> 가 원본을 회사 기준으로 센다 (이미 만들었다)</li>
+    <li><b>2 전처리 · 스킬</b> — <code class="k">jig-metrics</code> · <code class="k">jig-grade</code> 가 원본을 회사 기준으로 센다 (이미 만들었다)</li>
     <li><b>3 결과물 · 에이전트</b> — <code class="k">jig-dashboard</code> 가 그 스킬로 집계해 대시보드 HTML 을 만든다 (오늘)</li>
-    <li><b>사람이 검수</b> — 새 대화에서 대시보드 숫자를 2 전처리의 정리 CSV 와 대조한다 (오늘)</li>
+    <li><b>사람이 검수</b> — 새 대화에서 대시보드 숫자를 받은 정답 CSV(<code class="k">정리</code>)와 대조한다 (오늘)</li>
     <li><b>4 발행 · 공유</b> — 대시보드를 동료에게 여러 방식으로 내보낸다 (다음 가이드)</li>
   </ol>
   <div class="hero"><b>끝나면 이렇게 됩니다</b>
@@ -181,8 +181,8 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <h3>준비물</h3>
   <div class="tbl"><table>
     <tr><th>준비물</th><th>설명</th></tr>
-    <tr><td><b>2 전처리 완료</b></td><td><code class="k">basic_data</code> 폴더(<code class="k">직영_실습데이터.csv</code> · <code class="k">정리\</code> 의 <code class="k">월별_지표.csv</code> · <code class="k">월별_학년별_학생수.csv</code>)와 워크스페이스의 스킬 <code class="k">jig-metrics</code></td></tr>
-    <tr><td>받을 파일</td><td><code class="k">정답_정리</code>(CSV 두 개) · <code class="k">정답_대시보드담당.md</code> · <code class="k">에이전트_틀.md</code> · <code class="k">관찰표.txt</code>. 스킬이 없으면 2 전처리 참고자료의 <code class="k">정답_jig-metrics</code> 폴더도</td></tr>
+    <tr><td><b>2 전처리 완료</b></td><td><code class="k">basic_data</code> 폴더(<code class="k">직영_실습데이터.csv</code>)와 워크스페이스의 스킬 <code class="k">jig-metrics</code> · <code class="k">jig-grade</code></td></tr>
+    <tr><td>받을 파일</td><td><code class="k">정답_정리</code>(월별_지표.csv · 월별_학년별_학생수.csv = 오늘 검수에 쓰는 정답지) · <code class="k">정답_대시보드담당.md</code> · <code class="k">에이전트_틀.md</code> · <code class="k">관찰표.txt</code>. 스킬이 없으면 2 전처리 참고자료의 <code class="k">정답_jig-metrics</code> · <code class="k">정답_jig-grade</code> 폴더도</td></tr>
   </table></div>
   <div class="box warn"><b>주의</b>데이터 · 대시보드 모두 <b>회사 실적</b>입니다. 오늘 만든 HTML 은 내 PC 에만 둡니다. 동료에게 내보내는 일은 다음 가이드 <b>4 발행 · 공유</b>에서 합니다.</div>
 </section>
@@ -194,15 +194,15 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <article class="step" id="s1" data-step="1">
     <header><span class="no">1</span><h3>2 전처리에서 가져온 것 확인</h3><label><input type="checkbox">완료</label></header>
     <div class="body">
-      <div class="row"><b>방법</b><div><p>데스크톱 앱 Code 탭에서 <code class="k">basic_data</code> 폴더를 열고(2 전처리와 같은 폴더) 새 세션에 붙여넣습니다.</p>
+      <div class="row"><b>방법</b><div><p>받은 <code class="k">정답_정리</code> 폴더를 <code class="k">basic_data</code> 안에 넣고 이름을 <code class="k">정리</code> 로 바꿉니다. 그다음 데스크톱 앱 Code 탭에서 <code class="k">basic_data</code> 폴더를 열고(2 전처리와 같은 폴더) 새 세션에 붙여넣습니다.</p>
         <div class="cmd"><code style="white-space:pre-wrap">오늘 쓸 것이 다 있는지 확인해 줘. 파일은 고치지 마.
 1. basic_data 에 직영_실습데이터.csv 가 있는지
 2. basic_data\정리 의 월별_지표.csv 와 월별_학년별_학생수.csv 의 열 이름 · 행 수, 달 목록, 달마다 학년별 학생수를 더한 값이 월별_지표의 학생수와 같은지
-3. 워크스페이스(basic_data 바로 위 폴더)의 .claude\skills\jig-metrics\SKILL.md 가 있는지, 있으면 description 한 줄</code><button type="button">복사</button></div></div></div>
-      <div class="row"><b>확인</b><div><p>원본 있음 · 달 6개(202507~202509 · 202607~202609) · 달마다 「같음」 · 스킬 있음.</p></div></div>
+3. 워크스페이스(basic_data 바로 위 폴더)의 .claude\skills\jig-metrics\SKILL.md 와 .claude\skills\jig-grade\SKILL.md 가 있는지, 있으면 각각 description 한 줄</code><button type="button">복사</button></div></div></div>
+      <div class="row"><b>확인</b><div><p>원본 있음 · 달 6개(202507~202509 · 202607~202609) · 달마다 「같음」 · 스킬 두 개 있음.</p></div></div>
       <details class="q fix"><summary>주의사항 (2)</summary><div style="margin-top:8px">
-      <div class="box tip"><b>정리 CSV 가 없으면</b>받은 <code class="k">정답_정리</code> 폴더를 <code class="k">basic_data</code> 안에 넣고 이름을 <code class="k">정리</code> 로 바꿉니다. 오늘 이 CSV 는 <b>정답지</b>로 씁니다 — 담당이 만든 대시보드 숫자를 이것과 맞춰 봅니다.</div>
-      <div class="box tip"><b>스킬이 없으면</b>2 전처리 참고자료의 <code class="k">정답_jig-metrics</code> 폴더를 워크스페이스의 <code class="k">.claude\skills\</code> 에 넣고 폴더 이름을 <code class="k">jig-metrics</code> 로 바꾼 뒤 새 세션을 엽니다. 스킬이 없으면 담당이 회사 기준을 모릅니다.</div>
+      <div class="box tip"><b>정리 CSV 는 정답지입니다</b>강사가 정답표로 만든 CSV 입니다. 오늘 이 CSV 는 <b>정답지</b>로 씁니다 — 담당이 만든 대시보드 숫자를 이것과 맞춰 봅니다.</div>
+      <div class="box tip"><b>스킬이 없으면</b>2 전처리 참고자료의 <code class="k">정답_jig-metrics</code> · <code class="k">정답_jig-grade</code> 폴더를 워크스페이스의 <code class="k">.claude\skills\</code> 에 넣고 폴더 이름을 <code class="k">jig-metrics</code> · <code class="k">jig-grade</code> 로 바꾼 뒤 새 세션을 엽니다. 스킬이 없으면 담당이 회사 기준을 모릅니다.</div>
       </div></details>
     </div>
   </article>
@@ -277,11 +277,11 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 - 이름: jig-dashboard (직영 대시보드 담당)
 - description: 직영 대시보드를 만들어 달라고 할 때 쓴다. basic_data\직영_실습데이터.csv 를 회사 기준으로 집계해 basic_data\대시보드 에 한 파일 HTML 대시보드를 만들고, 나에게는 결론 3줄과 파일 이름만 보고한다
 - tools 는 Read, Glob, Grep, Write, Bash, PowerShell (읽기 · 파일 쓰기 · 실행). model 줄은 쓰지 않는다
-- skills 줄에 jig-metrics 를 넣는다 (일을 시작할 때 그 스킬을 읽고 시작한다)
+- skills 줄에 jig-metrics, jig-grade 를 넣는다 (일을 시작할 때 두 스킬을 읽고 시작한다)
 - 본문 첫 줄: 너는 직영 학원 데이터 대시보드 담당이다. 회사 기준으로 정확히 집계해 한눈에 보이는 대시보드를 만든다
-- 집계는 반드시 jig-metrics 스킬 기준으로 원본에서 한다. 스킬 내용이 안 보이면 워크스페이스의 .claude/skills/jig-metrics/SKILL.md 를 직접 읽고 그대로 센다. 그 파일도 없으면 세지 말고 멈춘 뒤 「스킬이 없다」고 보고한다
-- 원본 CSV 는 고치지 않는다. 계산은 Node 명령으로 하고 Python 은 쓰지 않는다</code><button type="button">복사</button></div></li>
-        <li>윈도우 탐색기에서 워크스페이스의 <code class="k">.claude\agents\jig-dashboard.md</code> 를 메모장으로 열어 맨 위 <code class="k">---</code> 사이(name · description · tools · skills)와 그 아래 첫 줄 「너는 … 담당이다」를 봅니다. <code class="k">skills: jig-metrics</code> 줄이 <b>스킬과 에이전트를 잇는 줄</b>입니다.</li>
+- 집계는 반드시 jig-metrics 스킬 기준으로 원본에서 하고, 학년별은 jig-grade 스킬로 학년을 정리한 뒤 센다. 스킬 내용이 안 보이면 워크스페이스의 .claude/skills/jig-metrics/SKILL.md · .claude/skills/jig-grade/SKILL.md 를 직접 읽고 그대로 센다. 그 파일도 없으면 세지 말고 멈춘 뒤 「스킬이 없다」고 보고한다
+- 원본 CSV 는 고치지 않는다. 파일을 통째로 읽지 않고 Python 으로 계산한다</code><button type="button">복사</button></div></li>
+        <li>윈도우 탐색기에서 워크스페이스의 <code class="k">.claude\agents\jig-dashboard.md</code> 를 메모장으로 열어 맨 위 <code class="k">---</code> 사이(name · description · tools · skills)와 그 아래 첫 줄 「너는 … 담당이다」를 봅니다. <code class="k">skills: jig-metrics, jig-grade</code> 줄이 <b>스킬과 에이전트를 잇는 줄</b>입니다.</li>
         <li><b>새 세션</b>을 엽니다. <code class="k">.claude\agents</code> 폴더가 이번에 처음 생겼으면 켜 둔 세션은 아직 이 담당을 모릅니다.</li>
       </ol>
       <p>도구 줄이 담당이 할 수 있는 일을 정합니다. 원본을 명령으로 세고(Bash · PowerShell) 대시보드 파일을 써야(Write) 해서 <b>읽기 · 쓰기 · 실행</b>을 줍니다. 실행 도구를 <b>둘 다</b> 적는 이유: PC 에 Git Bash 가 없으면 Claude Code 의 실행 도구는 PowerShell 이고, 있으면 Bash 입니다. 하나만 적으면 다른 PC 에서 담당이 명령을 못 돌립니다.</p></div></div>
@@ -339,13 +339,13 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 - 판단 기준 1: 집계는 jig-metrics 스킬 기준으로 원본에서 한다. basic_data\정리 의 CSV 는 베끼지 않는다 (그건 사람이 검수할 때 쓰는 정답지다)
 - 판단 기준 2: 원본 CSV 와 다른 파일은 고치지 않는다
 - 판단 기준 3: 대시보드 파일은 덮어쓰지 않는다. 이름을 정해 주지 않으면 직영_대시보드_v1.html, _v2.html … 중 아직 없는 다음 번호로 저장한다
-- 판단 기준 4: basic_data 밖의 파일은 읽거나 고치지 않는다 (워크스페이스의 jig-metrics 스킬만 읽는다)
+- 판단 기준 4: basic_data 밖의 파일은 읽거나 고치지 않는다 (워크스페이스의 jig-metrics · jig-grade 스킬만 읽는다)
 - 화면 형식: 기준 달은 부를 때 받는다(안 주면 데이터의 가장 최근 달) · 맨 위 숫자 카드 3개(기준 달 학생수 · 과목수 · 학생수 전년 같은 달 대비 %) · 가운데 월별 학생수 막대(올해 달과 작년 같은 달 나란히) · 아래 학년별 학생수 표(기준 달 · 작년 같은 달 · 증감) · 맨 아래 작은 글씨로 출처(파일 이름)와 기준(jig-metrics · 학년 정리 후) · 화면 맨 위 제목에 기준 달
 - 외부 파일 · 인터넷 라이브러리 없이 한 파일 (그래프는 SVG 나 CSS)
 - 파일 안의 제목은 「판단 기준」 · 「화면 형식」으로 단다
 - 나에게 보고할 때는 결론 3줄과 파일 이름만
 - 도구 · 모델 · skills 줄은 그대로 둔다</code><button type="button">복사</button></div></div></div>
-      <div class="row"><b>확인</b><div><p>담당 파일에 「판단 기준」 · 「화면 형식」 부분이 생겼다. 맨 위 <code class="k">skills: jig-metrics</code> 줄은 그대로다.</p></div></div>
+      <div class="row"><b>확인</b><div><p>담당 파일에 「판단 기준」 · 「화면 형식」 부분이 생겼다. 맨 위 <code class="k">skills: jig-metrics, jig-grade</code> 줄은 그대로다.</p></div></div>
       <details class="q fix"><summary>주의사항 (1)</summary><div style="margin-top:8px">
       <div class="box tip"><b>왜 한 파일이어야 하나요</b>다음 가이드 <b>4 발행 · 공유</b>에서 이 파일을 드라이브 · 사내 서버 · 구글 웹앱으로 내보냅니다. 외부 파일을 부르면 어떤 곳에서는 그래프가 비어 보입니다. 그래서 「한 파일」을 화면 형식에 못 박습니다.</div>
       </div></details>
@@ -391,12 +391,12 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <h2><small>PART 5</small>막혔을 때</h2>
   <div class="tbl"><table>
     <tr><th>증상</th><th>원인</th><th>해결</th></tr>
-    <tr><td>1단계에서 정리 CSV 가 없다고 한다</td><td>2 전처리 11단계를 안 했다 · 다른 폴더를 열었다</td><td>받은 <code class="k">정답_정리</code> 를 <code class="k">basic_data\정리</code> 로 넣는다 · <code class="k">basic_data</code> 를 열었는지 본다</td></tr>
-    <tr><td>1단계에서 스킬이 없다고 한다</td><td>2 전처리 스킬 단계를 안 했다 · 스킬을 basic_data 안에 만들었다</td><td><code class="k">정답_jig-metrics</code> 를 워크스페이스 <code class="k">.claude\skills\jig-metrics</code> 로 → 새 세션</td></tr>
+    <tr><td>1단계에서 정리 CSV 가 없다고 한다</td><td>받은 <code class="k">정답_정리</code> 를 안 넣었다 · 다른 폴더를 열었다</td><td>받은 <code class="k">정답_정리</code> 를 <code class="k">basic_data\정리</code> 로 넣는다 · <code class="k">basic_data</code> 를 열었는지 본다</td></tr>
+    <tr><td>1단계에서 스킬이 없다고 한다</td><td>2 전처리 스킬 단계를 안 했다 · 스킬을 basic_data 안에 만들었다</td><td><code class="k">정답_jig-metrics</code> · <code class="k">정답_jig-grade</code> 를 워크스페이스 <code class="k">.claude\skills\jig-metrics</code> · <code class="k">jig-grade</code> 로 → 새 세션</td></tr>
     <tr><td>대시보드가 하얗게 나오거나 그래프가 없다</td><td>인터넷 라이브러리를 불러오려 했다</td><td>「외부 라이브러리 없이 SVG 로 다시」</td></tr>
     <tr><td>3 · 6단계 대조에서 「다름」이 나온다</td><td>숫자를 다시 셌거나 반올림이 다르다 · 담당이 학년 정리를 빠뜨렸다</td><td>v1 = 「CSV 값을 그대로 쓰게 고쳐 줘」 · v2 이후 = 담당에게 「jig-metrics 기준을 다시 확인해 고치라고 해」 → 다시 대조</td></tr>
     <tr><td>담당이 「스킬이 없다」고 멈춘다</td><td>스킬 파일이 워크스페이스에 없다</td><td>위 「스킬이 없다」 줄대로 넣고 새 세션 → 5단계 다시</td></tr>
-    <tr><td>담당 숫자가 v1 과 전혀 다르다 (예: 학생수가 훨씬 많다)</td><td>스킬을 안 읽고 기준 없이 셌다</td><td>담당 파일에 <code class="k">skills: jig-metrics</code> 줄과 「SKILL.md 를 직접 읽고」 문장이 있는지 본다 · 없으면 정답 파일로</td></tr>
+    <tr><td>담당 숫자가 v1 과 전혀 다르다 (예: 학생수가 훨씬 많다)</td><td>스킬을 안 읽고 기준 없이 셌다</td><td>담당 파일에 <code class="k">skills: jig-metrics, jig-grade</code> 줄과 「SKILL.md 를 직접 읽고」 문장이 있는지 본다 · 없으면 정답 파일로</td></tr>
     <tr><td>담당이 「실행 도구가 없어 셀 수 없다」고 돌아온다</td><td><code class="k">tools</code> 줄에 이 PC 의 실행 도구가 없다(Git Bash 가 없는 PC 는 PowerShell)</td><td><code class="k">tools</code> 줄을 <code class="k">Read, Glob, Grep, Write, Bash, PowerShell</code> 로 → 새 세션</td></tr>
     <tr><td>에이전트 목록에 담당이 없다</td><td>파일이 워크스페이스의 <code class="k">.claude\agents\</code> 에 없다 · 만든 뒤 새 세션을 안 열었다</td><td>탐색기에서 파일 확인 → 새 세션 · 또는 정답 파일</td></tr>
     <tr><td>담당 대신 내 창에서 직접 센다</td><td>담당 이름을 대지 않았다</td><td>「직영 대시보드 담당에게 맡겨」를 문장에 넣는다</td></tr>
@@ -417,6 +417,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <h2>수정 내역 <small style="font-weight:400;color:var(--sub);font-size:14px">Update Notes</small></h2>
   <div class="tbl"><table>
     <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+    <tr><td><b>v2.1</b></td><td>2026-12-01</td><td><b>바뀜</b> 2 전처리 v2.1 에 맞춤 — 스킬이 두 개(<code class="k">jig-metrics</code> · 학년별 <code class="k">jig-grade</code>)라 담당의 skills 줄 · 판단 기준에 둘 다 넣음. 2 전처리가 정리 CSV 를 더는 만들지 않아 1단계에서 받은 <code class="k">정답_정리</code> 를 넣고 시작. 계산은 Python 으로</td></tr>
     <tr><td><b>v2.0</b></td><td>2026-11-30</td><td>다시 짬 — <b>대시보드 담당 에이전트</b>. 2 전처리의 스킬 <code class="k">jig-metrics</code> 로 집계해 대시보드 HTML 을 만드는 에이전트 <code class="k">jig-dashboard</code>(<code class="k">skills</code> 줄로 스킬 연결). 내 창에서 v1 → 새 대화 검수 → 담당 만들기 → 한 줄로 맡기기 v2 → 검수 → 판단 기준 · 화면 형식 → 다른 달 v3 → 정리, 9단계. 구글 시트 · 리포트 단계는 뺌. 받을 파일 <code class="k">정답_대시보드담당.md</code> · <code class="k">에이전트_틀.md</code> · <code class="k">관찰표.txt</code>(내 창 · 담당 두 칸)로 바꿈. 진행 체크는 새로 시작합니다</td></tr>
     <tr><td><b>v1.0</b></td><td>2026-11-24</td><td>첫 판. 2 전처리의 정리 CSV 로 구글 시트 · 대시보드 · 리포트(에이전트) 세 결과물 · 고르기</td></tr>
   </table></div>
