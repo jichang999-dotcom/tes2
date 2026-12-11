@@ -86,6 +86,26 @@ figcaption{font-size:13px;color:var(--sub);margin-top:4px}
 .flow li:before{content:counter(f);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
 .flow li:after{content:"";position:absolute;left:14px;top:32px;bottom:2px;border-left:2px solid var(--line)}
 .flow li:last-child:after{display:none}
+.cn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media (max-width:720px){.cn{grid-template-columns:1fr}}
+.cn-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:5px solid var(--c)}
+.cn-card.sk{--c:var(--ok);--cs:var(--ok-soft)}
+.cn-card.ag{--c:var(--accent);--cs:var(--accent-soft)}
+.cn-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--c);background:var(--cs);border-radius:999px;padding:3px 12px}
+.cn-name{font-size:14px;color:var(--sub);margin:8px 0 4px}
+.cn-say{position:relative;background:var(--cs);border-radius:14px;padding:12px 16px;margin:6px 0 18px;font-size:18px;font-weight:700;color:var(--ink)}
+.cn-say small{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-bottom:2px}
+.cn-say:after{content:"";position:absolute;left:26px;bottom:-9px;border:9px solid transparent;border-top-color:var(--cs);border-bottom:0}
+.cn-lbl{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.cn-list{list-style:none;padding:0;margin:0}
+.cn-list li{padding:6px 0 6px 28px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}
+.cn-list li:last-child{border-bottom:0}
+.cn-list li:before{content:"✓";position:absolute;left:4px;color:var(--c);font-weight:700}
+.cn-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cn-steps span{background:var(--cs);border-radius:8px;padding:6px 10px;font-size:14px}
+.cn-steps span.hl{outline:2px solid var(--ok);background:var(--ok-soft);font-weight:700}
+.cn-steps i{font-style:normal;color:var(--sub)}
+.cn-foot{font-size:13px;color:var(--sub);margin-top:12px}
 .tbl{overflow-x:auto;margin:10px 0}
 table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
@@ -129,7 +149,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <body>
 <header class="top">
   <button class="menu-btn" id="menuBtn" aria-controls="toc" aria-expanded="false">목차</button>
-  <h1>Claude Code 3 결과물 — 대시보드 담당 에이전트 <span class="ver">v2.2 · 2026-12-01</span></h1>
+  <h1>Claude Code 3 결과물 — 대시보드 담당 에이전트 <span class="ver">v2.3 · 2026-12-11</span></h1>
   <a class="rel-btn" href="claude-code-skills-agents.html" title="앞 가이드">← 2 전처리</a>
   <a class="rel-btn" href="claude-code-build-app.html" title="다음 가이드">4 발행 · 공유 →</a>
   <a class="rel-btn" href="#p5">막혔을 때</a>
@@ -257,6 +277,33 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <p class="lead">방금 한 일을 매달 내 창에서 다시 하면 같은 요구사항을 매번 쳐야 하고 창이 길어집니다. 이 일을 <b>담당자 한 명</b>에게 통째로 맡깁니다 — 그 담당자가 <b>에이전트</b>입니다. 담당은 <b>세는 법을 스스로 갖고 있지 않고, 2 전처리의 스킬을 가져다 씁니다</b>.</p>
 
   <h3>스킬과 에이전트는 무엇이 다른가</h3>
+  <p>쿠팡에서 사무실 비품을 사는 일로 먼저 보면 이렇습니다. 오늘 만드는 담당자도 고를 때 · 셀 때는 기준서(스킬)를 꺼내 씁니다.</p>
+  <div class="cn">
+    <div class="cn-card sk">
+      <span class="cn-tag">스킬 = 기준서</span>
+      <div class="cn-name">「사무용품 고르는 법」</div>
+      <div class="cn-say"><small>내가 하는 말</small>「쿠팡에서 A4 용지 골라 줘」</div>
+      <div class="cn-lbl">Claude 가 기준서를 꺼내 이렇게 고른다</div>
+      <ul class="cn-list">
+        <li>로켓배송만</li>
+        <li>별점 4.5 이상 · 리뷰 100개 이상</li>
+        <li>같은 물건은 <b>개당 가격</b>으로 비교</li>
+        <li>결제는 하지 않고 <b>장바구니까지</b></li>
+      </ul>
+      <div class="cn-foot">2 전처리에서 만든 <code class="k">jig-metrics</code> · <code class="k">jig-grade</code> (세는 기준)</div>
+    </div>
+    <div class="cn-card ag">
+      <span class="cn-tag">에이전트 = 담당자</span>
+      <div class="cn-name">「비품 구매 담당」</div>
+      <div class="cn-say"><small>내가 하는 말</small>「이번 달 비품 사 줘」</div>
+      <div class="cn-lbl">담당자가 혼자 이어서 끝낸다</div>
+      <div class="cn-steps">
+        <span>목록 받기</span><i>→</i><span>쿠팡에서 찾기</span><i>→</i><span class="hl">스킬 기준으로 고르기</span><i>→</i><span>장바구니 담기</span><i>→</i><span>비교표로 보고</span>
+      </div>
+      <div class="cn-foot">오늘 만드는 <code class="k">jig-dashboard</code> (스킬로 세고 대시보드까지)</div>
+    </div>
+  </div>
+
   <div class="tbl"><table>
     <tr><th>구분</th><th>스킬 — 2 전처리</th><th>에이전트 — 오늘</th></tr>
     <tr><td>오늘의 것</td><td><code class="k">jig-metrics</code> — 회사 기준으로 <b>세는 법</b></td><td><code class="k">jig-dashboard</code> — 그 세는 법으로 집계해 <b>대시보드를 만드는 사람</b></td></tr>
@@ -439,6 +486,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <h2>수정 내역 <small style="font-weight:400;color:var(--sub);font-size:14px">Update Notes</small></h2>
   <div class="tbl"><table>
     <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+    <tr><td><b>v2.3</b></td><td>2026-12-11</td><td><b>추가</b> PART 3 「스킬과 에이전트는 무엇이 다른가」 표 위에 쿠팡 장보기 카드 두 장 — 내가 하는 말 · Claude 가 하는 일 (2 전처리와 같은 카드)</td></tr>
     <tr><td><b>v2.2</b></td><td>2026-12-01</td><td><b>바뀜</b> PART 4 = <b>내 담당 직접 만들기 — 매출</b>. 7단계 교육생이 카드 없이 매출 대시보드 담당(<code class="k">jig-sales</code> · 편성금액 합계 · 모든 행 · 학년별 · 과목별(수학과학) · 센터별)을 만들고, 8단계 한 줄로 맡겨 <code class="k">매출_정답.csv</code> 로 검수. <b>뺌</b> 옛 7 판단 기준 · 화면 형식 넣기 · 8 다른 달로 다시 맡기기(v3). 4 발행은 매출 대시보드를 내보냄. 진행 체크 새로 시작(v3)</td></tr>
     <tr><td><b>v2.1</b></td><td>2026-12-01</td><td><b>바뀜</b> 2 전처리 v2.1 에 맞춤 — 스킬이 두 개(<code class="k">jig-metrics</code> · 학년별 <code class="k">jig-grade</code>)라 담당의 skills 줄 · 판단 기준에 둘 다 넣음. 2 전처리가 정리 CSV 를 더는 만들지 않아 1단계에서 받은 <code class="k">정답_정리</code> 를 넣고 시작. 계산은 Python 으로</td></tr>
     <tr><td><b>v2.0</b></td><td>2026-11-30</td><td>다시 짬 — <b>대시보드 담당 에이전트</b>. 2 전처리의 스킬 <code class="k">jig-metrics</code> 로 집계해 대시보드 HTML 을 만드는 에이전트 <code class="k">jig-dashboard</code>(<code class="k">skills</code> 줄로 스킬 연결). 내 창에서 v1 → 새 대화 검수 → 담당 만들기 → 한 줄로 맡기기 v2 → 검수 → 판단 기준 · 화면 형식 → 다른 달 v3 → 정리, 9단계. 구글 시트 · 리포트 단계는 뺌. 받을 파일 <code class="k">정답_대시보드담당.md</code> · <code class="k">에이전트_틀.md</code> · <code class="k">관찰표.txt</code>(내 창 · 담당 두 칸)로 바꿈. 진행 체크는 새로 시작합니다</td></tr>
