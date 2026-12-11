@@ -86,6 +86,26 @@ figcaption{font-size:13px;color:var(--sub);margin-top:4px}
 .flow li:before{content:counter(f);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
 .flow li:after{content:"";position:absolute;left:14px;top:32px;bottom:2px;border-left:2px solid var(--line)}
 .flow li:last-child:after{display:none}
+.cn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media (max-width:720px){.cn{grid-template-columns:1fr}}
+.cn-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:5px solid var(--c)}
+.cn-card.sk{--c:var(--ok);--cs:var(--ok-soft)}
+.cn-card.ag{--c:var(--accent);--cs:var(--accent-soft)}
+.cn-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--c);background:var(--cs);border-radius:999px;padding:3px 12px}
+.cn-name{font-size:14px;color:var(--sub);margin:8px 0 4px}
+.cn-say{position:relative;background:var(--cs);border-radius:14px;padding:12px 16px;margin:6px 0 18px;font-size:18px;font-weight:700;color:var(--ink)}
+.cn-say small{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-bottom:2px}
+.cn-say:after{content:"";position:absolute;left:26px;bottom:-9px;border:9px solid transparent;border-top-color:var(--cs);border-bottom:0}
+.cn-lbl{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.cn-list{list-style:none;padding:0;margin:0}
+.cn-list li{padding:6px 0 6px 28px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}
+.cn-list li:last-child{border-bottom:0}
+.cn-list li:before{content:"✓";position:absolute;left:4px;color:var(--c);font-weight:700}
+.cn-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cn-steps span{background:var(--cs);border-radius:8px;padding:6px 10px;font-size:14px}
+.cn-steps span.hl{outline:2px solid var(--ok);background:var(--ok-soft);font-weight:700}
+.cn-steps i{font-style:normal;color:var(--sub)}
+.cn-foot{font-size:13px;color:var(--sub);margin-top:12px}
 .tbl{overflow-x:auto;margin:10px 0}
 table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
@@ -181,14 +201,31 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 
   <h3>스킬과 에이전트 — 쿠팡 장보기로 보면</h3>
   <p>오늘 만드는 <b>스킬</b>은 「이렇게 고른다 · 이렇게 센다」를 적어 둔 <b>기준서</b>이고, 3 결과물에서 만드는 <b>에이전트</b>는 그 기준서를 들고 일을 통째로 맡는 <b>담당자</b>입니다. 쿠팡에서 사무실 비품을 사는 일로 바꿔 보면 이렇습니다.</p>
-  <div class="tbl"><table>
-    <tr><th>구분</th><th>스킬 — 기준서</th><th>에이전트 — 담당자</th></tr>
-    <tr><td><b>한 줄 정의</b></td><td>일하는 <b>방법</b>을 적은 문서</td><td>일을 처음부터 끝까지 <b>맡는</b> 사람</td></tr>
-    <tr><td><b>쿠팡 예시</b></td><td>「사무용품 고르는 법」<br>① 로켓배송만 ② 별점 4.5 이상 · 리뷰 100개 이상 ③ 같은 물건은 <b>개당 가격</b>으로 비교 ④ 결제는 하지 않고 <b>장바구니까지</b></td><td>「비품 구매 담당」<br>필요 목록(A4 5박스 · 볼펜 2타)을 받아 → 쿠팡에서 찾고 → <b>스킬 기준으로</b> 고르고 → 장바구니에 담고 → 비교표로 보고</td></tr>
-    <tr><td><b>내가 하는 말</b></td><td>「쿠팡에서 A4 용지 골라 줘」 — 고르는 일이 나오면 Claude 가 기준서를 꺼내 읽는다</td><td>「이번 달 비품 사 줘」 — 목록만 주고 여러 단계를 혼자 이어서 끝내게 한다</td></tr>
-    <tr><td><b>없으면</b></td><td>「좋은 걸로 골라 줘」 할 때마다 다른 물건을 고른다</td><td>찾기 · 고르기 · 담기 · 보고를 내가 한 단계씩 시켜야 한다</td></tr>
-    <tr><td><b>오늘 실습에서는</b></td><td><code class="k">jig-metrics</code> · <code class="k">jig-grade</code> — 과목수 · 학생수 세는 기준 (2~7단계)</td><td>3 결과물의 <code class="k">jig-dashboard</code> — 스킬로 세고 대시보드까지 만든다</td></tr>
-  </table></div>
+  <div class="cn">
+    <div class="cn-card sk">
+      <span class="cn-tag">스킬 = 기준서</span>
+      <div class="cn-name">「사무용품 고르는 법」</div>
+      <div class="cn-say"><small>내가 하는 말</small>「쿠팡에서 A4 용지 골라 줘」</div>
+      <div class="cn-lbl">Claude 가 기준서를 꺼내 이렇게 고른다</div>
+      <ul class="cn-list">
+        <li>로켓배송만</li>
+        <li>별점 4.5 이상 · 리뷰 100개 이상</li>
+        <li>같은 물건은 <b>개당 가격</b>으로 비교</li>
+        <li>결제는 하지 않고 <b>장바구니까지</b></li>
+      </ul>
+      <div class="cn-foot">오늘 실습 = <code class="k">jig-metrics</code> · <code class="k">jig-grade</code> (세는 기준)</div>
+    </div>
+    <div class="cn-card ag">
+      <span class="cn-tag">에이전트 = 담당자</span>
+      <div class="cn-name">「비품 구매 담당」</div>
+      <div class="cn-say"><small>내가 하는 말</small>「이번 달 비품 사 줘」</div>
+      <div class="cn-lbl">담당자가 혼자 이어서 끝낸다</div>
+      <div class="cn-steps">
+        <span>목록 받기</span><i>→</i><span>쿠팡에서 찾기</span><i>→</i><span class="hl">스킬 기준으로 고르기</span><i>→</i><span>장바구니 담기</span><i>→</i><span>비교표로 보고</span>
+      </div>
+      <div class="cn-foot">오늘 실습 = 3 결과물의 <code class="k">jig-dashboard</code> (스킬로 세고 대시보드까지)</div>
+    </div>
+  </div>
 </section>
 
 <details class="grp" id="g1">
@@ -376,7 +413,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <h2>수정 내역 <small style="font-weight:400;color:var(--sub);font-size:14px">Update Notes</small></h2>
   <div class="tbl"><table>
     <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
-    <tr><td><b>v2.6</b></td><td>2026-12-11</td><td><b>추가</b> 시작 전 「오늘 흐름」 아래 <b>스킬과 에이전트 — 쿠팡 장보기로 보면</b> — 스킬 = 기준서(고르는 법) · 에이전트 = 담당자(비품 구매) 비교표</td></tr>
+    <tr><td><b>v2.6</b></td><td>2026-12-11</td><td><b>추가</b> 시작 전 「오늘 흐름」 아래 <b>스킬과 에이전트 — 쿠팡 장보기로 보면</b> — 스킬 = 기준서(고르는 법) · 에이전트 = 담당자(비품 구매) 카드 두 장 — 내가 하는 말 · Claude 가 하는 일</td></tr>
     <tr><td><b>v2.5</b></td><td>2026-12-01</td><td><b>고침</b> 1단계 카드 — 실제 교육생 워크스페이스에는 <code class="k">.env</code> 없이 <code class="k">sheets-api</code> · <code class="k">google-slides</code> 같은 인증 폴더만 있어, 카드가 자격 파일 · 토큰을 찾아 쓰고 드라이브 권한이 없으면 같은 자격으로 <code class="k">drive_token.json</code> 을 새로 받게 함</td></tr>
     <tr><td><b>v2.4</b></td><td>2026-12-01</td><td><b>고침</b> 1단계 카드 — 인증 폴더를 .env 로 못 찾으면 워크스페이스 안의 <code class="k">gdrive_shared.py</code> 폴더를 찾아 쓴다</td></tr>
     <tr><td><b>v2.3</b></td><td>2026-12-01</td><td><b>바뀜</b> 1단계 — <code class="k">basic_data</code> 폴더도 카드가 만든다. 워크스페이스를 열고 카드 하나로 폴더 만들기 · 받기 · 분석, 끝나면 <code class="k">basic_data</code> 를 열어 새 세션</td></tr>
