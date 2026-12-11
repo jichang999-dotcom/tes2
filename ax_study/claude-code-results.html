@@ -149,7 +149,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <body>
 <header class="top">
   <button class="menu-btn" id="menuBtn" aria-controls="toc" aria-expanded="false">목차</button>
-  <h1>Claude Code 3 결과물 — 대시보드 담당 에이전트 <span class="ver">v2.4 · 2026-12-11</span></h1>
+  <h1>Claude Code 3 결과물 — 대시보드 담당 에이전트 <span class="ver">v2.5 · 2026-12-11</span></h1>
   <a class="rel-btn" href="claude-code-skills-agents.html" title="앞 가이드">← 2 전처리</a>
   <a class="rel-btn" href="claude-code-build-app.html" title="다음 가이드">4 발행 · 공유 →</a>
   <a class="rel-btn" href="#p5">막혔을 때</a>
@@ -214,7 +214,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <article class="step" id="s1" data-step="1">
     <header><span class="no">1</span><h3>2 전처리에서 가져온 것 확인</h3><label><input type="checkbox">완료</label></header>
     <div class="body">
-      <div class="row"><b>방법</b><div><p>받은 <code class="k">정답_정리</code> 폴더를 <code class="k">basic_data</code> 안에 넣고 이름을 <code class="k">정리</code> 로 바꿉니다. 그다음 데스크톱 앱 Code 탭에서 <code class="k">basic_data</code> 폴더를 열고(2 전처리와 같은 폴더) 새 세션에 붙여넣습니다.</p>
+      <div class="row"><b>방법</b><div><p>받은 <code class="k">정답_정리</code> 폴더를 <code class="k">basic_data</code> 안에 넣고 이름을 <code class="k">정리</code> 로 바꿉니다. 그다음 데스크톱 앱 Code 탭에서 워크스페이스 폴더(<code class="k">basic_data</code> 바로 위 · 2 전처리와 같은 폴더)를 열고 새 세션에 붙여넣습니다.</p>
         <div class="cmd"><code style="white-space:pre-wrap">오늘 쓸 것이 다 있는지 확인해 줘. 파일은 고치지 마.
 1. basic_data 에 직영_실습데이터.csv 가 있는지
 2. basic_data\정리 의 월별_지표.csv 와 월별_학년별_학생수.csv 의 열 이름 · 행 수, 달 목록, 달마다 학년별 학생수를 더한 값이 월별_지표의 학생수와 같은지
@@ -486,6 +486,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <h2>수정 내역 <small style="font-weight:400;color:var(--sub);font-size:14px">Update Notes</small></h2>
   <div class="tbl"><table>
     <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+    <tr><td><b>v2.5</b></td><td>2026-12-11</td><td><b>고침</b> 여는 폴더 = 워크스페이스 폴더(basic_data 바로 위) — 2 전처리와 같게</td></tr>
     <tr><td><b>v2.4</b></td><td>2026-12-11</td><td><b>고침</b> PART 4 끝 안내 — 4 발행 · 공유의 세 방식을 Claude 아티팩트 · 구글 웹앱 · 사내 로컬 서버로</td></tr>
     <tr><td><b>v2.3</b></td><td>2026-12-11</td><td><b>추가</b> PART 3 「스킬과 에이전트는 무엇이 다른가」 표 위에 쿠팡 장보기 카드 두 장 — 내가 하는 말 · Claude 가 하는 일 (2 전처리와 같은 카드)</td></tr>
     <tr><td><b>v2.2</b></td><td>2026-12-01</td><td><b>바뀜</b> PART 4 = <b>내 담당 직접 만들기 — 매출</b>. 7단계 교육생이 카드 없이 매출 대시보드 담당(<code class="k">jig-sales</code> · 편성금액 합계 · 모든 행 · 학년별 · 과목별(수학과학) · 센터별)을 만들고, 8단계 한 줄로 맡겨 <code class="k">매출_정답.csv</code> 로 검수. <b>뺌</b> 옛 7 판단 기준 · 화면 형식 넣기 · 8 다른 달로 다시 맡기기(v3). 4 발행은 매출 대시보드를 내보냄. 진행 체크 새로 시작(v3)</td></tr>
