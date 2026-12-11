@@ -129,7 +129,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <body>
 <header class="top">
   <button class="menu-btn" id="menuBtn" aria-controls="toc" aria-expanded="false">목차</button>
-  <h1>Claude Code 2 전처리 — 무엇을 셀지 기준부터 <span class="ver">v2.5 · 2026-12-01</span></h1>
+  <h1>Claude Code 2 전처리 — 무엇을 셀지 기준부터 <span class="ver">v2.6 · 2026-12-11</span></h1>
   <a class="rel-btn" href="claude-code-external-data.html" title="앞 가이드">← 1 수집</a>
   <a class="rel-btn" href="claude-code-results.html" title="다음 가이드">3 결과물 →</a>
   <a class="rel-btn" href="#p6">막혔을 때</a>
@@ -178,6 +178,19 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
     <li><b>과목수 · 학생수</b> — 대화로 세어 보고 → 회사 기준으로 다시 세고 → 스킬로 만든다 (2~4단계)</li>
     <li><b>학년별 과목수</b> — 작년 · 올해를 대화로 물어보고 → 학년 기준으로 다시 세고 → <b>내가</b> 스킬을 만든다 (5~7단계)</li>
   </ol>
+
+  <h3>스킬과 에이전트 — 쿠팡 장보기로 보면</h3>
+  <p>오늘 만드는 <b>스킬</b>은 「이렇게 고른다 · 이렇게 센다」를 적어 둔 <b>기준서</b>이고, 3 결과물에서 만드는 <b>에이전트</b>는 그 기준서를 들고 일을 통째로 맡는 <b>담당자</b>입니다. 쿠팡에서 사무실 비품을 사는 일로 바꿔 보면 이렇습니다.</p>
+  <div class="tbl"><table>
+    <tr><th>구분</th><th>스킬 — 기준서</th><th>에이전트 — 담당자</th></tr>
+    <tr><td><b>한 줄 정의</b></td><td>일하는 <b>방법</b>을 적은 문서</td><td>일을 처음부터 끝까지 <b>맡는</b> 사람</td></tr>
+    <tr><td><b>쿠팡 예시</b></td><td>「사무용품 고르는 법」<br>① 로켓배송만 ② 별점 4.5 이상 · 리뷰 100개 이상 ③ 같은 물건은 <b>개당 가격</b>으로 비교 ④ 결제는 하지 않고 <b>장바구니까지</b></td><td>「비품 구매 담당」<br>필요 목록(A4 5박스 · 볼펜 2타)을 받아 → 쿠팡에서 찾고 → <b>스킬 기준으로</b> 고르고 → 장바구니에 담고 → 비교표로 보고</td></tr>
+    <tr><td><b>내가 하는 말</b></td><td>「쿠팡에서 A4 용지 골라 줘」 — 고르는 일이 나오면 Claude 가 기준서를 꺼내 읽는다</td><td>「이번 달 비품 사 줘」 — 목록만 주고 여러 단계를 혼자 이어서 끝내게 한다</td></tr>
+    <tr><td><b>없으면</b></td><td>「좋은 걸로 골라 줘」 할 때마다 다른 물건을 고른다</td><td>찾기 · 고르기 · 담기 · 보고를 내가 한 단계씩 시켜야 한다</td></tr>
+    <tr><td><b>오늘 실습에서는</b></td><td><code class="k">jig-metrics</code> · <code class="k">jig-grade</code> — 과목수 · 학생수 세는 기준 (2~7단계)</td><td>3 결과물의 <code class="k">jig-dashboard</code> — 스킬로 세고 대시보드까지 만든다</td></tr>
+  </table></div>
+  <div class="box tip"><b>순서</b>기준서가 먼저입니다. 기준 없이 담당자부터 두면 담당자가 매번 다른 물건을 사 옵니다 — 그래서 오늘은 세는 기준(스킬)부터 만들고, 담당자(에이전트)는 3 결과물에서 둡니다.</div>
+  <div class="box warn"><b>주의</b>에이전트는 <b>「나」로</b> 움직입니다. 쿠팡이라면 결제 · 주문 버튼은 맡기지 않고 장바구니까지만 맡깁니다. 회사 데이터도 같습니다 — 읽고 세는 일은 맡기고, 지우기 · 보내기 · 결재는 내가 합니다.</div>
 </section>
 
 <details class="grp" id="g1">
@@ -365,6 +378,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <h2>수정 내역 <small style="font-weight:400;color:var(--sub);font-size:14px">Update Notes</small></h2>
   <div class="tbl"><table>
     <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+    <tr><td><b>v2.6</b></td><td>2026-12-11</td><td><b>추가</b> 시작 전 「오늘 흐름」 아래 <b>스킬과 에이전트 — 쿠팡 장보기로 보면</b> — 스킬 = 기준서(고르는 법) · 에이전트 = 담당자(비품 구매) 비교표, 기준서가 먼저 · 결제는 맡기지 않는다</td></tr>
     <tr><td><b>v2.5</b></td><td>2026-12-01</td><td><b>고침</b> 1단계 카드 — 실제 교육생 워크스페이스에는 <code class="k">.env</code> 없이 <code class="k">sheets-api</code> · <code class="k">google-slides</code> 같은 인증 폴더만 있어, 카드가 자격 파일 · 토큰을 찾아 쓰고 드라이브 권한이 없으면 같은 자격으로 <code class="k">drive_token.json</code> 을 새로 받게 함</td></tr>
     <tr><td><b>v2.4</b></td><td>2026-12-01</td><td><b>고침</b> 1단계 카드 — 인증 폴더를 .env 로 못 찾으면 워크스페이스 안의 <code class="k">gdrive_shared.py</code> 폴더를 찾아 쓴다</td></tr>
     <tr><td><b>v2.3</b></td><td>2026-12-01</td><td><b>바뀜</b> 1단계 — <code class="k">basic_data</code> 폴더도 카드가 만든다. 워크스페이스를 열고 카드 하나로 폴더 만들기 · 받기 · 분석, 끝나면 <code class="k">basic_data</code> 를 열어 새 세션</td></tr>
