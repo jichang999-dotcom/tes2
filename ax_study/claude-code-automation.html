@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code advance 1step — 자동화</title>
+<title>Claude Code 5 자동 실행 — 기록하고, 정해진 시각에 저절로</title>
 <style>
 :root{--bg:#f7f6f3;--card:#fff;--ink:#1f1e1c;--sub:#5c5a55;--line:#e3e0d8;--accent:#c2562f;--accent-soft:#fbeee8;--ok:#2f7a4f;--ok-soft:#e8f4ec;--warn:#9a5b00;--warn-soft:#fff4df;--code:#23211f;--code-ink:#f3efe6}
 @media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--card:#252422;--ink:#ecebe7;--sub:#aeaba4;--line:#3a3834;--accent:#e98a64;--accent-soft:#3a2a23;--ok:#7cc79a;--ok-soft:#23332a;--warn:#f0b35a;--warn-soft:#3a3021;--code:#11100f;--code-ink:#f3efe6}}
@@ -129,7 +129,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <body>
 <header class="top">
   <button class="menu-btn" id="menuBtn" aria-controls="toc" aria-expanded="false">목차</button>
-  <h1>Claude Code advance 1step — 자동화 <span class="ver">v2.54 · 2026-12-14</span></h1>
+  <h1>Claude Code 5 자동 실행 — 기록하고, 정해진 시각에 저절로 <span class="ver">v2.55 · 2026-12-14</span></h1>
   <a class="rel-btn" href="claude-code-agent-team.html" title="1step 다음에 하는 2step">2step</a>
   <a class="rel-btn" href="#p10">막혔을 때</a>
   <button class="rel-btn" id="relBtn">Update Notes</button>
@@ -823,6 +823,7 @@ disable-model-invocation: true
   <h2>수정 내역 <small style="font-weight:400;color:var(--sub);font-size:14px">Update Notes</small></h2>
   <div class="tbl"><table>
     <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+    <tr><td><b>v2.55</b></td><td>2026-12-14</td><td><b>바뀜</b> 제목 「Claude Code advance 1step — 자동화」 → 「Claude Code 5 자동 실행 — 기록하고, 정해진 시각에 저절로」 (0~4 가이드와 같은 「번호 과정명 — 부제」 형식)</td></tr>
     <tr><td><b>v2.54</b></td><td>2026-12-14</td><td><b>바뀜</b> ⓪ 준비 = 터미널 Claude Code 설치(0-1) · 로그인(0-2)만 — <code class="k">claude -p</code> 를 쓰려고 맨 앞에서 깝니다(옛 11 · 12단계를 옮김 · 진행 막대 밖). 순서 = ⓪ 터미널 → ① Git → ② GitHub → ③ 자동화 · <b>삭제</b> VS Code A1~A6 · 10-1단계(팀 공용 스킬 플러그인 git-save) · 단계 번호 13~18 → 11~16 (16단계 · 진행 체크를 새로 시작합니다) · <b>바뀜</b> 10단계 프롬프트 보강 — 8단계 검색어 사용 · 최근 3개월 · 별 많은 순 20개 · 엑셀 열(별 · 포크 · 마지막 업데이트 · 라이선스 · 설명 · 주소) · 「새」 열(seen.txt) · log.txt · 주의사항(1분 10번 · 16단계 재료)</td></tr>
     <tr><td><b>v2.53</b></td><td>2026-11-30</td><td>0 기반의 「④ 다중 AI 사용 시」(VS Code 설치 · 확장 · 테마 · 작업 폴더 · 터미널 · 답변 언어 A1~A6)를 맨 앞 「⓪ 준비 — VS Code」로 옮겨 옴(이미 깔았으면 건너뜀 · 진행 막대 밖) · 막혔을 때 표에 VS Code 3행. 1~10단계에서 Claude 에게 시키는 곳은 데스크톱 앱 Code 탭 기준(터미널 <code class="k">claude</code> · <code class="k">exit → claude</code> 대신 새 세션) — VS Code 는 소스 제어 · gh 로그인에만 쓴다. <b>추가</b> PART 7 「터미널 Claude Code — 사람 없이 시키기」 = 11 설치(0 기반에서 옮겨 옴 · 막히면 A · B 그대로) · 12 로그인 · 13 <code class="k">claude -p</code> 한 번 시키기(허락 창 없음 · 읽기 일이 안전). 작업 스케줄러에 15 「claude -p 를 정해진 시각에」(한글은 prompt.txt · .bat 은 영어만). <b>바뀜</b> 0~4 는 데스크톱 앱에서 하므로 CLI 설치를 여기로 옮김 → 스케줄러 11 → 14 · 슬랙 12~14 → 16~18 · PART 7~9 → 8~10 · 준비물(앞 과정 완료 · 유료 계정) · 진행 체크 키 v9</td></tr>
     <tr><td><b>v2.52</b></td><td>2026-11-19</td><td><b>추가</b> 10-1단계 끝 접힌 카드 「starter 에서 받은 save 스킬 바꾸기」 — starter 의 save(<code class="k">_backup</code> 복사 + CHANGELOG)를 문서 · CHANGELOG 기록 → git-save(커밋 · push · 드라이브) 순서로 바꾸는 프롬프트 · 바뀌는 것 표. 진행사항 보고는 그대로. save 는 프로젝트 폴더에 CLAUDE.md 가 없으면 만든다 · CHANGELOG 형식과 「끝난 일」 기준 · 「지금 상태」 갱신을 save 스킬 안에 둔다(작업 폴더 CLAUDE.md 에서 옮김). 진행 체크는 그대로</td></tr>
