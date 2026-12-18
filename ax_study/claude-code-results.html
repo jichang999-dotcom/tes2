@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code 3 결과물 — 대시보드 담당 에이전트</title>
+<title>Claude Code 3 자료 제작 시간 단축 — 대시보드 담당 에이전트</title>
 <style>
 :root{--bg:#f7f6f3;--card:#fff;--ink:#1f1e1c;--sub:#5c5a55;--line:#e3e0d8;--accent:#c2562f;--accent-soft:#fbeee8;--ok:#2f7a4f;--ok-soft:#e8f4ec;--warn:#9a5b00;--warn-soft:#fff4df;--code:#23211f;--code-ink:#f3efe6}
 @media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--card:#252422;--ink:#ecebe7;--sub:#aeaba4;--line:#3a3834;--accent:#e98a64;--accent-soft:#3a2a23;--ok:#7cc79a;--ok-soft:#23332a;--warn:#f0b35a;--warn-soft:#3a3021;--code:#11100f;--code-ink:#f3efe6}}
@@ -26,7 +26,7 @@ figure.fake .chat p{margin:4px 0}
 .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
 .menu-btn{display:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;font:inherit}
 .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1600px;margin:0 auto;padding:0 20px;gap:28px}
-nav.toc{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:20px 0;font-size:14px}
+nav.toc{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding:20px 0;font-size:14px}
 nav.toc ol{list-style:none;margin:0;padding:0}
 nav.toc li a{display:block;padding:5px 10px;border-left:3px solid transparent;color:var(--sub);text-decoration:none}
 nav.toc li a.on{border-color:var(--accent);color:var(--ink);font-weight:600;background:var(--accent-soft)}
@@ -46,13 +46,13 @@ nav.toc li.ghead:first-child{border-top:0;margin-top:0}
 nav.toc li.ghead small{font-weight:400;color:var(--sub)}
 .expand-btn{margin:14px 10px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
 .expand-btn:hover{color:var(--ink);border-color:var(--accent)}
-section.part{margin-bottom:56px;scroll-margin-top:70px}
+section.part{margin-bottom:56px;scroll-margin-top:104px}
 h2{font-size:24px;margin:0 0 6px;padding-top:8px}
 h2 small{display:block;font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.05em}
 .lead{color:var(--sub);margin:0 0 20px}
-h3{font-size:18px;margin:28px 0 10px;scroll-margin-top:70px}
+h3{font-size:18px;margin:28px 0 10px;scroll-margin-top:104px}
 h4{font-size:15px;margin:18px 0 6px;color:var(--sub)}
-.step{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:0;scroll-margin-top:70px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:0;scroll-margin-top:104px}
 .step>header{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 .step>header .no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
 .step>header h3{margin:0;font-size:17px;flex:1}
@@ -149,8 +149,8 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <body>
 <header class="top">
   <button class="menu-btn" id="menuBtn" aria-controls="toc" aria-expanded="false">목차</button>
-  <h1>Claude Code 3 결과물 — 대시보드 담당 에이전트 <span class="ver">v2.5 · 2026-12-11</span></h1>
-  <a class="rel-btn" href="claude-code-skills-agents.html" title="앞 가이드">← 2 전처리</a>
+  <h1>Claude Code 3 자료 제작 시간 단축 — 대시보드 담당 에이전트 <span class="ver">v2.6 · 2026-12-18</span></h1>
+  <a class="rel-btn" href="claude-code-skills-agents.html" title="앞 가이드">← 2 반복 업무 표준화</a>
   <a class="rel-btn" href="claude-code-build-app.html" title="다음 가이드">4 발행 · 공유 →</a>
   <a class="rel-btn" href="#p5">막혔을 때</a>
   <button class="rel-btn" id="relBtn">Update Notes</button>
@@ -163,7 +163,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <li class="ghead">시작 전</li>
   <li><a href="#p0">스킬 다음은 담당자 · 준비물</a></li>
   <li class="ghead">① 준비 <small>1단계</small></li>
-  <li class="sub"><a href="#s1">1. 2 전처리에서 가져온 것 확인</a></li>
+  <li class="sub"><a href="#s1">1. 2 반복 업무 표준화에서 가져온 것 확인</a></li>
   <li class="ghead">② 내가 직접 한 번 <small>2~3단계</small></li>
   <li class="sub"><a href="#s2">2. 내 대화창에서 대시보드 만들기</a></li>
   <li class="sub"><a href="#s3">3. 새 대화에서 숫자 검수</a></li>
@@ -184,10 +184,10 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <main>
 <section class="part" id="p0">
   <h2><small>시작 전</small>스킬 다음은 담당자</h2>
-  <p class="lead">리뷰 그림의 <b>3 결과물</b> 단계입니다. 2 전처리에서 회사 기준으로 세는 법을 <b>스킬</b> 두 개(<code class="k">jig-metrics</code> · 학년별 <code class="k">jig-grade</code>)로 만들었습니다. 오늘은 그 스킬로 집계해서 <b>대시보드 HTML 까지 만들어 주는 담당자</b>, 곧 <b>에이전트</b>(<code class="k">jig-dashboard</code>)를 만듭니다. 먼저 내 대화창에서 대시보드를 한 번 만들어 보고, 같은 일을 담당에게 맡겨서 무엇이 달라지는지 직접 봅니다.</p>
+  <p class="lead">업무 흐름의 <b>3 자료 제작 시간 단축</b> 단계입니다. 2 반복 업무 표준화에서 회사 기준으로 세는 법을 <b>스킬</b> 두 개(<code class="k">jig-metrics</code> · 학년별 <code class="k">jig-grade</code>)로 만들었습니다. 오늘은 그 스킬로 집계해서 <b>대시보드 HTML 까지 만들어 주는 담당자</b>, 곧 <b>에이전트</b>(<code class="k">jig-dashboard</code>)를 만듭니다. 먼저 내 대화창에서 대시보드를 한 번 만들어 보고, 같은 일을 담당에게 맡겨서 무엇이 달라지는지 직접 봅니다.</p>
   <ol class="flow">
-    <li><b>2 전처리 · 스킬</b> — <code class="k">jig-metrics</code> · <code class="k">jig-grade</code> 가 원본을 회사 기준으로 센다 (이미 만들었다)</li>
-    <li><b>3 결과물 · 에이전트</b> — <code class="k">jig-dashboard</code> 가 그 스킬로 집계해 대시보드 HTML 을 만든다 (오늘)</li>
+    <li><b>2 반복 업무 표준화 · 스킬</b> — <code class="k">jig-metrics</code> · <code class="k">jig-grade</code> 가 원본을 회사 기준으로 센다 (이미 만들었다)</li>
+    <li><b>3 자료 제작 시간 단축 · 에이전트</b> — <code class="k">jig-dashboard</code> 가 그 스킬로 집계해 대시보드 HTML 을 만든다 (오늘)</li>
     <li><b>사람이 검수</b> — 새 대화에서 대시보드 숫자를 받은 정답 CSV(<code class="k">정리</code>)와 대조한다 (오늘)</li>
     <li><b>4 발행 · 공유</b> — 대시보드를 동료에게 여러 방식으로 내보낸다 (다음 가이드)</li>
   </ol>
@@ -201,8 +201,8 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <h3>준비물</h3>
   <div class="tbl"><table>
     <tr><th>준비물</th><th>설명</th></tr>
-    <tr><td><b>2 전처리 완료</b></td><td><code class="k">basic_data</code> 폴더(<code class="k">직영_실습데이터.csv</code>)와 워크스페이스의 스킬 <code class="k">jig-metrics</code> · <code class="k">jig-grade</code></td></tr>
-    <tr><td>받을 파일</td><td><code class="k">정답_정리</code>(월별_지표.csv · 월별_학년별_학생수.csv · 매출_정답.csv = 오늘 검수에 쓰는 정답지) · <code class="k">정답_대시보드담당.md</code> · <code class="k">정답_매출담당.md</code> · <code class="k">에이전트_틀.md</code> · <code class="k">관찰표.txt</code>. 스킬이 없으면 2 전처리 참고자료의 <code class="k">정답_jig-metrics</code> · <code class="k">정답_jig-grade</code> 폴더도</td></tr>
+    <tr><td><b>2 반복 업무 표준화 완료</b></td><td><code class="k">basic_data</code> 폴더(<code class="k">직영_실습데이터.csv</code>)와 워크스페이스의 스킬 <code class="k">jig-metrics</code> · <code class="k">jig-grade</code></td></tr>
+    <tr><td>받을 파일</td><td><code class="k">정답_정리</code>(월별_지표.csv · 월별_학년별_학생수.csv · 매출_정답.csv = 오늘 검수에 쓰는 정답지) · <code class="k">정답_대시보드담당.md</code> · <code class="k">정답_매출담당.md</code> · <code class="k">에이전트_틀.md</code> · <code class="k">관찰표.txt</code>. 스킬이 없으면 드라이브 「2 전처리」 폴더 참고자료의 <code class="k">정답_jig-metrics</code> · <code class="k">정답_jig-grade</code> 폴더도</td></tr>
   </table></div>
   <div class="box warn"><b>주의</b>데이터 · 대시보드 모두 <b>회사 실적</b>입니다. 오늘 만든 HTML 은 내 PC 에만 둡니다. 동료에게 내보내는 일은 다음 가이드 <b>4 발행 · 공유</b>에서 합니다.</div>
 </section>
@@ -212,9 +212,9 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <section class="part" id="p1">
   <h2><small>PART 1</small>준비</h2>
   <article class="step" id="s1" data-step="1">
-    <header><span class="no">1</span><h3>2 전처리에서 가져온 것 확인</h3><label><input type="checkbox">완료</label></header>
+    <header><span class="no">1</span><h3>2 반복 업무 표준화에서 가져온 것 확인</h3><label><input type="checkbox">완료</label></header>
     <div class="body">
-      <div class="row"><b>방법</b><div><p>받은 <code class="k">정답_정리</code> 폴더를 <code class="k">basic_data</code> 안에 넣고 이름을 <code class="k">정리</code> 로 바꿉니다. 그다음 데스크톱 앱 Code 탭에서 워크스페이스 폴더(<code class="k">basic_data</code> 바로 위 · 2 전처리와 같은 폴더)를 열고 새 세션에 붙여넣습니다.</p>
+      <div class="row"><b>방법</b><div><p>받은 <code class="k">정답_정리</code> 폴더를 <code class="k">basic_data</code> 안에 넣고 이름을 <code class="k">정리</code> 로 바꿉니다. 그다음 데스크톱 앱 Code 탭에서 워크스페이스 폴더(<code class="k">basic_data</code> 바로 위 · 2 반복 업무 표준화와 같은 폴더)를 열고 새 세션에 붙여넣습니다.</p>
         <div class="cmd"><code style="white-space:pre-wrap">오늘 쓸 것이 다 있는지 확인해 줘. 파일은 고치지 마.
 1. basic_data 에 직영_실습데이터.csv 가 있는지
 2. basic_data\정리 의 월별_지표.csv 와 월별_학년별_학생수.csv 의 열 이름 · 행 수, 달 목록, 달마다 학년별 학생수를 더한 값이 월별_지표의 학생수와 같은지
@@ -222,7 +222,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
       <div class="row"><b>확인</b><div><p>원본 있음 · 달 6개(202507~202509 · 202607~202609) · 달마다 「같음」 · 스킬 두 개 있음.</p></div></div>
       <details class="q fix"><summary>주의사항 (2)</summary><div style="margin-top:8px">
       <div class="box tip"><b>정리 CSV 는 정답지입니다</b>강사가 정답표로 만든 CSV 입니다. 오늘 이 CSV 는 <b>정답지</b>로 씁니다 — 담당이 만든 대시보드 숫자를 이것과 맞춰 봅니다.</div>
-      <div class="box tip"><b>스킬이 없으면</b>2 전처리 참고자료의 <code class="k">정답_jig-metrics</code> · <code class="k">정답_jig-grade</code> 폴더를 워크스페이스의 <code class="k">.claude\skills\</code> 에 넣고 폴더 이름을 <code class="k">jig-metrics</code> · <code class="k">jig-grade</code> 로 바꾼 뒤 새 세션을 엽니다. 스킬이 없으면 담당이 회사 기준을 모릅니다.</div>
+      <div class="box tip"><b>스킬이 없으면</b>드라이브 「2 전처리」 폴더 참고자료의 <code class="k">정답_jig-metrics</code> · <code class="k">정답_jig-grade</code> 폴더를 워크스페이스의 <code class="k">.claude\skills\</code> 에 넣고 폴더 이름을 <code class="k">jig-metrics</code> · <code class="k">jig-grade</code> 로 바꾼 뒤 새 세션을 엽니다. 스킬이 없으면 담당이 회사 기준을 모릅니다.</div>
       </div></details>
     </div>
   </article>
@@ -274,7 +274,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <summary><span class="gno">③</span> 담당에게 맡기기 <small>4~6단계 · 25분</small></summary>
 <section class="part" id="p3">
   <h2><small>PART 3</small>담당에게 맡기기 — 에이전트</h2>
-  <p class="lead">방금 한 일을 매달 내 창에서 다시 하면 같은 요구사항을 매번 쳐야 하고 창이 길어집니다. 이 일을 <b>담당자 한 명</b>에게 통째로 맡깁니다 — 그 담당자가 <b>에이전트</b>입니다. 담당은 <b>세는 법을 스스로 갖고 있지 않고, 2 전처리의 스킬을 가져다 씁니다</b>.</p>
+  <p class="lead">방금 한 일을 매달 내 창에서 다시 하면 같은 요구사항을 매번 쳐야 하고 창이 길어집니다. 이 일을 <b>담당자 한 명</b>에게 통째로 맡깁니다 — 그 담당자가 <b>에이전트</b>입니다. 담당은 <b>세는 법을 스스로 갖고 있지 않고, 2 반복 업무 표준화의 스킬을 가져다 씁니다</b>.</p>
 
   <h3>스킬과 에이전트는 무엇이 다른가</h3>
   <p>쿠팡에서 사무실 비품을 사는 일로 먼저 보면 이렇습니다. 오늘 만드는 담당자도 고를 때 · 셀 때는 기준서(스킬)를 꺼내 씁니다.</p>
@@ -290,7 +290,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
         <li>같은 물건은 <b>개당 가격</b>으로 비교</li>
         <li>결제는 하지 않고 <b>장바구니까지</b></li>
       </ul>
-      <div class="cn-foot">2 전처리에서 만든 <code class="k">jig-metrics</code> · <code class="k">jig-grade</code> (세는 기준)</div>
+      <div class="cn-foot">2 반복 업무 표준화에서 만든 <code class="k">jig-metrics</code> · <code class="k">jig-grade</code> (세는 기준)</div>
     </div>
     <div class="cn-card ag">
       <span class="cn-tag">에이전트 = 담당자</span>
@@ -305,7 +305,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   </div>
 
   <div class="tbl"><table>
-    <tr><th>구분</th><th>스킬 — 2 전처리</th><th>에이전트 — 오늘</th></tr>
+    <tr><th>구분</th><th>스킬 — 2 반복 업무 표준화</th><th>에이전트 — 오늘</th></tr>
     <tr><td>오늘의 것</td><td><code class="k">jig-metrics</code> — 회사 기준으로 <b>세는 법</b></td><td><code class="k">jig-dashboard</code> — 그 세는 법으로 집계해 <b>대시보드를 만드는 사람</b></td></tr>
     <tr><td>비유</td><td>팀 공용 <b>계산 매뉴얼</b></td><td>매뉴얼을 들고 일하는 <b>담당자</b></td></tr>
     <tr><td>파일</td><td><code class="k">.claude/skills/&lt;이름&gt;/SKILL.md</code></td><td><code class="k">.claude/agents/&lt;이름&gt;.md</code></td></tr>
@@ -461,7 +461,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <div class="tbl"><table>
     <tr><th>증상</th><th>원인</th><th>해결</th></tr>
     <tr><td>1단계에서 정리 CSV 가 없다고 한다</td><td>받은 <code class="k">정답_정리</code> 를 안 넣었다 · 다른 폴더를 열었다</td><td>받은 <code class="k">정답_정리</code> 를 <code class="k">basic_data\정리</code> 로 넣는다 · <code class="k">basic_data</code> 를 열었는지 본다</td></tr>
-    <tr><td>1단계에서 스킬이 없다고 한다</td><td>2 전처리 스킬 단계를 안 했다 · 스킬을 basic_data 안에 만들었다</td><td><code class="k">정답_jig-metrics</code> · <code class="k">정답_jig-grade</code> 를 워크스페이스 <code class="k">.claude\skills\jig-metrics</code> · <code class="k">jig-grade</code> 로 → 새 세션</td></tr>
+    <tr><td>1단계에서 스킬이 없다고 한다</td><td>2 반복 업무 표준화 스킬 단계를 안 했다 · 스킬을 basic_data 안에 만들었다</td><td><code class="k">정답_jig-metrics</code> · <code class="k">정답_jig-grade</code> 를 워크스페이스 <code class="k">.claude\skills\jig-metrics</code> · <code class="k">jig-grade</code> 로 → 새 세션</td></tr>
     <tr><td>대시보드가 하얗게 나오거나 그래프가 없다</td><td>인터넷 라이브러리를 불러오려 했다</td><td>「외부 라이브러리 없이 SVG 로 다시」</td></tr>
     <tr><td>3 · 6단계 대조에서 「다름」이 나온다</td><td>숫자를 다시 셌거나 반올림이 다르다 · 담당이 학년 정리를 빠뜨렸다</td><td>v1 = 「CSV 값을 그대로 쓰게 고쳐 줘」 · v2 이후 = 담당에게 「jig-metrics 기준을 다시 확인해 고치라고 해」 → 다시 대조</td></tr>
     <tr><td>담당이 「스킬이 없다」고 멈춘다</td><td>스킬 파일이 워크스페이스에 없다</td><td>위 「스킬이 없다」 줄대로 넣고 새 세션 → 5단계 다시</td></tr>
@@ -486,6 +486,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
   <h2>수정 내역 <small style="font-weight:400;color:var(--sub);font-size:14px">Update Notes</small></h2>
   <div class="tbl"><table>
     <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+    <tr><td><b>v2.6</b></td><td>2026-12-18</td><td><b>바뀜</b> 단계 이름 — 「0 기반」 → <b>0 환경 설정</b> · 「1 수집」 → <b>1 정리 · 요약 보고</b> · 「2 전처리」 → <b>2 반복 업무 표준화</b> · 「3 결과물」 → <b>3 자료 제작 시간 단축</b>. 단계 번호 · 내용 · 주소는 그대로</td></tr>
     <tr><td><b>v2.5</b></td><td>2026-12-11</td><td><b>고침</b> 여는 폴더 = 워크스페이스 폴더(basic_data 바로 위) — 2 전처리와 같게</td></tr>
     <tr><td><b>v2.4</b></td><td>2026-12-11</td><td><b>고침</b> PART 4 끝 안내 — 4 발행 · 공유의 세 방식을 Claude 아티팩트 · 구글 웹앱 · 사내 로컬 서버로</td></tr>
     <tr><td><b>v2.3</b></td><td>2026-12-11</td><td><b>추가</b> PART 3 「스킬과 에이전트는 무엇이 다른가」 표 위에 쿠팡 장보기 카드 두 장 — 내가 하는 말 · Claude 가 하는 일 (2 전처리와 같은 카드)</td></tr>
