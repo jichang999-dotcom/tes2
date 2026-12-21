@@ -129,7 +129,7 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
 <body>
 <header class="top">
   <button class="menu-btn" id="menuBtn" aria-controls="toc" aria-expanded="false">목차</button>
-  <h1>Claude Code 5 자동 실행 — 기록하고, 정해진 시각에 저절로 <span class="ver">v2.56 · 2026-12-18</span></h1>
+  <h1>Claude Code 5 자동 실행 — 기록하고, 정해진 시각에 저절로 <span class="ver">v2.57 · 2026-12-21</span></h1>
   <a class="rel-btn" href="claude-code-agent-team.html" title="1step 다음에 하는 2step">2step</a>
   <a class="rel-btn" href="#p10">막혔을 때</a>
   <button class="rel-btn" id="relBtn">Update Notes</button>
@@ -185,8 +185,8 @@ dialog img{max-width:96vw;max-height:92vh;display:block}
     <tr><td><b>앞 과정 완료</b></td><td>데스크톱 앱 Code 탭에서 워크스페이스(작업 폴더)가 열리고, Python 과 구글 커넥터가 있다. 터미널 Claude Code(CLI)는 이 가이드 ⓪ 준비에서 설치합니다.</td></tr>
     <tr><td>Claude 유료 계정</td><td>Pro 요금제 이상 — ⓪ 준비의 터미널 로그인에 필요합니다.</td></tr>
     <tr><td>Git for Windows</td><td>터미널에서 <code class="k">git --version</code> 이 번호를 보여 주면 준비 끝입니다. 없어도 1단계에서 Claude 가 설치합니다 — 관리자 허락 창이 뜨면 그것만 내가 누릅니다.</td></tr>
-    <tr><td>GitHub 계정</td><td><b>회사 메일</b>로 미리 가입해 두면 좋습니다 (5단계 · 메일 인증이 늦게 오는 경우가 있습니다).</td></tr>
-    <tr><td>슬랙 계정</td><td>준비할 것 없음 — 14단계에서 <b>회사 메일로 직접 가입</b>하고 내 워크스페이스를 만듭니다.</td></tr>
+    <tr><td>GitHub 계정</td><td><b>수업 전날까지 미리 가입합니다</b> — <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> 에서 <b>회사 메일</b>로 가입하고 메일 인증까지 마칩니다(인증 메일이 늦게 오는 경우가 있습니다). 이미 계정이 있으면 새로 만들지 말고 <b>Settings → Emails</b> 에 회사 메일을 더합니다. 1단계의 Git 메일 칸에도 이 메일을 넣습니다.</td></tr>
+    <tr><td>슬랙 계정</td><td><b>수업 전날까지 미리 가입합니다</b> — <a href="https://slack.com/get-started#/createnew" target="_blank" rel="noopener">slack.com/get-started</a> 에서 <b>회사 메일</b>로 가입하고 <b>새 워크스페이스</b> <code class="k">&lt;내 이름&gt;-ax</code> · 첫 채널 <code class="k">알림</code> 까지 만듭니다(화면 설명은 <a href="#s14">14단계</a>). 앱 · 웹훅은 수업에서 15단계에 만듭니다.</td></tr>
   </table></div>
   <h3>Git 과 GitHub — 이름은 비슷하지만 다른 것</h3>
   <div class="tbl"><table>
@@ -439,7 +439,7 @@ Git 이 없으면 winget install --id Git.Git -e --source winget --accept-packag
   <article class="step" id="s5" data-step="5">
     <header><span class="no">5</span><h3>가입</h3><label><input type="checkbox">완료</label></header>
     <div class="body">
-      <div class="row"><b>방법</b><div><ol>
+      <div class="row"><b>방법</b><div><p>미리 가입했으면 로그인하고 1번과 아래 「확인」만 봅니다.</p><ol>
         <li>먼저 VS Code 터미널에서 <code class="k">git config --global user.email</code> 을 쳐서 <b>1단계에 넣은 Git 메일</b>을 봅니다.</li>
         <li><a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> → <b>그 Git 메일</b> · 비밀번호 · 사용자 이름(영문)을 넣습니다. 이미 계정이 있으면 로그인만 하고 아래 팁을 봅니다.</li>
         <li>메일로 온 인증 코드를 넣습니다.</li>
@@ -709,7 +709,7 @@ disable-model-invocation: true
   <article class="step" id="s14" data-step="14">
     <header><span class="no">14</span><h3>슬랙 가입 · 내 워크스페이스</h3><label><input type="checkbox">완료</label></header>
     <div class="body">
-      <div class="row"><b>방법</b><div><ol>
+      <div class="row"><b>방법</b><div><p>미리 가입했으면 로그인하고 아래 「확인」만 봅니다.</p><ol>
         <li><a href="https://slack.com/get-started#/createnew" target="_blank" rel="noopener">slack.com/get-started</a> 에서 <b>회사 메일</b>로 가입합니다.</li>
         <li><b>새 워크스페이스</b>를 만듭니다. 이름은 <code class="k">&lt;내 이름&gt;-ax</code>, 첫 채널 이름은 <code class="k">알림</code> 으로 합니다.</li>
       </ol></div></div>
@@ -823,6 +823,7 @@ disable-model-invocation: true
   <h2>수정 내역 <small style="font-weight:400;color:var(--sub);font-size:14px">Update Notes</small></h2>
   <div class="tbl"><table>
     <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+    <tr><td><b>v2.57</b></td><td>2026-12-21</td><td><b>바뀜</b> 준비물 — GitHub · 슬랙 둘 다 <b>수업 전날까지 미리 가입</b>(슬랙은 내 워크스페이스 · <code class="k">#알림</code> 채널까지) · 5 · 14단계에 「미리 가입했으면 확인만」 추가. 단계 번호 · 진행 체크는 그대로</td></tr>
     <tr><td><b>v2.56</b></td><td>2026-12-18</td><td><b>바뀜</b> 단계 이름 — 「0 기반」 → <b>0 환경 설정</b> · 「1 수집」 → <b>1 정리 · 요약 보고</b> · 「2 전처리」 → <b>2 반복 업무 표준화</b> · 「3 결과물」 → <b>3 자료 제작 시간 단축</b>. 단계 번호 · 내용 · 주소는 그대로</td></tr>
     <tr><td><b>v2.55</b></td><td>2026-12-14</td><td><b>바뀜</b> 제목 「Claude Code advance 1step — 자동화」 → 「Claude Code 5 자동 실행 — 기록하고, 정해진 시각에 저절로」 (0~4 가이드와 같은 「번호 과정명 — 부제」 형식)</td></tr>
     <tr><td><b>v2.54</b></td><td>2026-12-14</td><td><b>바뀜</b> ⓪ 준비 = 터미널 Claude Code 설치(0-1) · 로그인(0-2)만 — <code class="k">claude -p</code> 를 쓰려고 맨 앞에서 깝니다(옛 11 · 12단계를 옮김 · 진행 막대 밖). 순서 = ⓪ 터미널 → ① Git → ② GitHub → ③ 자동화 · <b>삭제</b> VS Code A1~A6 · 10-1단계(팀 공용 스킬 플러그인 git-save) · 단계 번호 13~18 → 11~16 (16단계 · 진행 체크를 새로 시작합니다) · <b>바뀜</b> 10단계 프롬프트 보강 — 8단계 검색어 사용 · 최근 3개월 · 별 많은 순 20개 · 엑셀 열(별 · 포크 · 마지막 업데이트 · 라이선스 · 설명 · 주소) · 「새」 열(seen.txt) · log.txt · 주의사항(1분 10번 · 16단계 재료)</td></tr>
